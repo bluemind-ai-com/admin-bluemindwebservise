@@ -30,7 +30,7 @@ async function mockApi(page: Page, id: string, name: string, employee = false, l
 for (const [id, name] of [["M", "Mohammed"], ["R", "Rokaia"]]) {
   test(`${name}: login defaults to Dashboard and all navigation works`, async ({ page }) => {
     await mockApi(page, id, name, false, false);
-    await page.goto("/");
+    await page.goto("/admin/login");
     await page.getByLabel("Email", { exact: true }).fill("admin@example.test");
     await page.getByPlaceholder("Enter password").fill("isolated-test-fixture");
     await page.getByRole("button", { name: "Sign In", exact: true }).click();
@@ -57,7 +57,7 @@ for (const width of [320, 375, 768, 1024, 1440, 1920]) {
   test(`admin responsive navigation at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await mockApi(page, "M", "Mohammed");
-    await page.goto("/");
+    await page.goto("/admin/login");
     await expect(page.getByRole("heading", { name: "Dashboard", exact: true })).toBeVisible();
     await page.screenshot({ path: `test-results/admin-dashboard-${width}.png`, fullPage: true });
     if (width < 768) {
@@ -94,14 +94,15 @@ for (const [id, name] of [["AHMED", "Ahmed"], ["AMMAR", "Ammar"], ["PATRICK", "P
 test("dashboard reports unavailable data honestly", async ({ page }) => {
   await mockApi(page, "M", "Mohammed");
   await page.route("**/api/workspace/messenger/**", route => route.fulfill({ status: 503, json: { error: "Unavailable" } }));
-  await page.goto("/");
+  await page.goto("/admin/login");
   await expect(page.getByRole("heading", { name: "Unread Messages" }).locator("..").getByText("No data available")).toBeVisible();
 });
 
 test("sidebar and main content scroll independently; logout returns to login", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 450 });
   await mockApi(page, "M", "Mohammed");
-  await page.goto("/");
+  await page.goto("/admin/login");
+  await expect(page).toHaveURL(/\/admin\/dashboard/);
   const nav = page.getByRole("navigation", { name: "Admin navigation" });
   const main = page.getByRole("main");
   await nav.evaluate(element => { element.scrollTop = 150; });
@@ -119,7 +120,7 @@ test("sidebar and main content scroll independently; logout returns to login", a
 test("mobile drawer traps focus and closes on Escape", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await mockApi(page, "R", "Rokaia");
-  await page.goto("/");
+  await page.goto("/admin/login");
   const menu = page.getByRole("button", { name: "Open navigation" });
   await menu.click();
   await expect(page.getByRole("dialog").getByRole("button", { name: "Close navigation" })).toBeFocused();

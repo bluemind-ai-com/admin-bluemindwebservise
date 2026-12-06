@@ -1,0 +1,42 @@
+:root { color-scheme: light; font-family: 'Segoe UI', Arial, sans-serif; color: #142d4e; background: #f5f8fa; }
+* { box-sizing: border-box; letter-spacing: 0; }
+body { margin: 0; min-width: 280px; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:where(a,button):focus-visible { outline: 3px solid #3289c6; outline-offset: 3px; }
+.shell { min-height: 100svh; display: grid; grid-template-columns: 248px minmax(0,1fr); }
+.sidebar { background: #fff; border-right: 1px solid #e0e8ed; display: flex; flex-direction: column; padding: 26px 16px 20px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-size: 19px; line-height: 1.05; font-weight: 700; }
+.brand img { object-fit: contain; }
+.brand small { display: block; font-size: 12px; font-weight: 500; margin-top: 5px; }
+.sidebar-label { font-size: 10px; font-weight: 700; color: #788c9a; margin: 46px 12px 12px; }
+nav { display: grid; gap: 4px; }
+nav button { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; text-align: left; border: 0; border-radius: 6px; background: transparent; padding: 0 12px; color: #415b70; font-size: 14px; }
+nav button:hover { background: #f0f6f9; }
+nav button[aria-current=page] { background: #e8f3fa; color: #174f78; font-weight: 650; }
+.nav-icon { display: inline-grid; place-items: center; width: 20px; height: 20px; font-size: 19px; line-height: 1; color: #4a7087; }
+.sidebar-footer { display: grid; gap: 16px; margin-top: auto; padding: 35px 12px 5px; color: #47687d; font-size: 13px; }
+.sidebar-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.main-area { min-width: 0; }
+.topbar { height: 72px; background: #fff; border-bottom: 1px solid #e0e8ed; display: flex; align-items: center; gap: 16px; padding: 0 40px; font-size: 14px; font-weight: 600; }
+.preview { margin-left: auto; color: #53746a; background: #eaf5ef; padding: 6px 10px; border-radius: 4px; font-size: 12px; font-weight: 650; }
+.menu-toggle { display: none; border: 0; background: transparent; color: #142d4e; width: 44px; height: 44px; font-size: 21px; }
+main { max-width: 1100px; padding: 48px 40px 70px; margin: 0 auto; }
+.eyebrow { color: #54848b; font-size: 12px; font-weight: 700; margin: 0 0 12px; }
+h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+.subtitle { margin: 10px 0 34px; color: #62798a; font-size: 15px; line-height: 1.5; }
+.summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.metric { background: #fff; border: 1px solid #e0e9ed; border-radius: 6px; padding: 20px; min-height: 120px; }
+.metric span { color: #62798a; font-size: 13px; }
+.metric strong { display: block; margin-top: 18px; font-size: 23px; font-weight: 650; }
+.section { margin-top: 38px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid #dfe8ed; padding-bottom: 14px; }
+h2 { font-size: 17px; margin: 0; }
+.text-button { color: #246789; background: none; border: 0; padding: 7px 0; font-size: 13px; font-weight: 600; }
+.text-button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.empty { padding: 44px 20px; text-align: center; color: #62798a; font-size: 14px; line-height: 1.6; }
+.empty strong { color: #24465d; display: block; margin-bottom: 5px; font-size: 15px; }
+.view-panel { margin-top: 32px; border-top: 1px solid #dfe8ed; }
+.notice { margin-top: 28px; color: #607989; font-size: 13px; }
+@media(max-width: 760px) { .shell { display: block; } .sidebar { display: none; position: absolute; z-index: 3; top: 72px; left: 0; width: min(280px, 85vw); min-height: calc(100svh - 72px); box-shadow: 12px 10px 30px #102f491c; } .shell[data-open=true] .sidebar { display: flex; } .topbar { padding: 0 16px; } .menu-toggle { display: block; } main { padding: 34px 20px 60px; } .summary { grid-template-columns: 1fr; gap: 10px; } .metric { min-height: 85px; padding: 16px; } .metric strong { margin-top: 8px; font-size: 20px; } h1 { font-size: 26px; } }

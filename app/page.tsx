@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import { EmployeeWorkspaceDashboard, MeetingsPanel } from "./EmployeeWorkspaceDashboard";
 import { AdminWorkspace, AdminOverview, AdminPlaceholder, type AdminSection } from "./AdminWorkspace";
 import { WorkspaceMessenger } from "./WorkspaceMessenger";
@@ -557,6 +558,8 @@ function DetailsDrawer({
 }
 
 export default function Home() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [authChecked, setAuthChecked] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [admin, setAdmin] = useState<AdminUser | null>(null);
@@ -577,6 +580,13 @@ export default function Home() {
   const [adminSection, setAdminSection] = useState<AdminSection>("Dashboard");
   const [directOrderOpened, setDirectOrderOpened] = useState(false);
   const isAdminUser = admin?.access !== "employee";
+
+  useEffect(() => {
+    if (!authChecked) return;
+    const query = window.location.search;
+    if (signedIn && pathname === "/admin/login") router.replace(`/admin/dashboard${query}`);
+    if (!signedIn && pathname === "/admin/dashboard") router.replace(`/admin/login${query}`);
+  }, [authChecked, signedIn, pathname, router]);
 
 
 

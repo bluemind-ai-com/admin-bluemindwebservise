@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Client workspace | BlueMind Workspace</title>
+  <link rel="stylesheet" href="/client.css">
+  <script type="module" src="/client.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Client navigation">
+      <a class="brand" href="/"><img src="/assets/brand.png" alt="" width="40" height="40"><span>BlueMind<small>Workspace</small></span></a>
+      <p class="sidebar-label">CLIENT WORKSPACE</p>
+      <nav id="navigation" aria-label="Workspace sections">
+        <button type="button" data-view="overview" aria-current="page"><span class="nav-icon">◫</span>Overview</button>
+        <button type="button" data-view="websites"><span class="nav-icon">▣</span>My websites</button>
+        <button type="button" data-view="content"><span class="nav-icon">▤</span>Content</button>
+        <button type="button" data-view="files"><span class="nav-icon">▱</span>Files</button>
+        <button type="button" data-view="messages"><span class="nav-icon">◇</span>Messages</button>
+        <button type="button" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-footer"><a href="/">← Back to website</a><a href="/login?lang=en">Sign in</a></div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar"><button class="menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button><span>Client workspace</span><span class="preview">Preview</span></header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+</body>
+</html>
