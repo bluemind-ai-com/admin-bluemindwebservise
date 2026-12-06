@@ -29,7 +29,7 @@ function render() {
   document.querySelector('#form-title').textContent = heading;
   document.title = `${heading} | BlueMind Workspace`;
   document.querySelector('#submit').textContent = view === 'reset' ? t.submitReset : view === 'admin' ? t.login : t[view];
-  document.querySelector('#social-login').hidden = view !== 'login';
+  document.querySelector('#social-login').hidden = view !== 'login' && view !== 'signup';
   document.querySelector('#divider-label').textContent = socialText[language].or;
   document.querySelector('#google-label').textContent = socialText[language].google;
   fields.replaceChildren();

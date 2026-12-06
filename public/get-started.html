@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#338fda">
+  <title>Get started | BlueMind Workspace</title>
+  <link rel="stylesheet" href="/onboarding.css">
+  <script type="module" src="/onboarding.mjs"></script>
+</head>
+<body>
+  <motion-background aria-hidden="true"></motion-background>
+  <main class="onboarding">
+    <a class="brand" href="/" aria-label="BlueMind Workspace home"><img src="/assets/brand.png" alt=""><span>BlueMind <small>Workspace</small></span></a>
+    <section class="card" aria-labelledby="step-title">
+      <div class="card-top"><span class="eyebrow">WELCOME TO WORKSPACE</span><a class="skip" href="/signup?lang=en">Skip</a></div>
+      <div class="step-content" id="step-content" aria-live="polite">
+        <div class="step-number" id="step-number">01 / 03</div>
+        <h1 id="step-title">Your entire business. One workspace.</h1>
+        <p id="step-description">Manage your website, payments, invoices, employees, advertising and AI from one place.</p>
+      </div>
+      <div class="progress" aria-label="Step 1 of 3"><span class="active"></span><span></span><span></span></div>
+      <div class="actions"><button class="back" id="back" type="button" disabled>Back</button><button class="next" id="next" type="button">Next <span aria-hidden="true">→</span></button></div>
+    </section>
+    <p class="account">Already have an account? <a href="/login?lang=en">Sign in</a></p>
+  </main>
+</body>
+</html>

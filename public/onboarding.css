@@ -1,0 +1,34 @@
+:root { color-scheme: light; font-family: 'Segoe UI', Arial, sans-serif; color: #142d4e; background: #338fda; }
+* { box-sizing: border-box; letter-spacing: 0; }
+body { margin: 0; min-width: 280px; }
+motion-background { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: #338fda url('/assets/motion/BlueMind_Blue_Motion_desktop_1920x1080.jpg') center / cover no-repeat; }
+motion-background video, .motion-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.onboarding { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #102c50; margin-bottom: 24px; font-size: 24px; font-weight: 650; line-height: 1.1; }
+.brand img { width: 48px; height: 48px; object-fit: contain; }
+.brand small { display: block; font-size: 14px; font-weight: 500; margin-top: 5px; }
+.card { width: min(100%, 560px); background: white; border: 1px solid #e4edf5; border-radius: 8px; padding: 32px; box-shadow: 0 12px 40px #143f6b1f; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.eyebrow { font-size: 12px; color: #55748d; font-weight: 700; }
+.skip { color: #315d7c; font-size: 14px; padding: 12px 4px; text-underline-offset: 4px; }
+.step-content { min-height: 235px; padding-top: 42px; transition: opacity 180ms ease, transform 180ms ease; }
+.step-content.changing { opacity: 0; transform: translateY(8px); }
+.step-number { color: #357da8; font-size: 13px; font-weight: 700; }
+h1 { font-size: 32px; line-height: 1.2; margin: 16px 0; max-width: 420px; }
+.step-content p { max-width: 440px; font-size: 16px; line-height: 1.65; color: #536d83; margin: 0; }
+.progress { display: flex; gap: 8px; margin: 20px 0 28px; }
+.progress span { width: 28px; height: 4px; border-radius: 999px; background: #dce8f0; transition: background-color 180ms ease; }
+.progress span.active { background: #227db3; }
+.actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+button { font: inherit; min-height: 48px; cursor: pointer; border-radius: 999px; padding: 10px 24px; }
+.back { color: #315d7c; background: transparent; border: 1px solid #c9dbe8; }
+.back:disabled { visibility: hidden; }
+.next { display: flex; align-items: center; justify-content: center; gap: 20px; min-width: 132px; border: 1px solid #142d4e; color: white; background: #142d4e; font-weight: 600; }
+.next:hover { background: #20466e; }
+.back:hover { background: #f3f8fc; }
+:where(button, a):focus-visible { outline: 3px solid #3289c6; outline-offset: 3px; }
+.account { color: #143654; font-size: 14px; text-align: center; margin: 24px 0 0; }
+.account a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+@media (max-width: 600px) { .card { padding: 24px; } .step-content { min-height: 230px; padding-top: 30px; } h1 { font-size: 27px; } }
+@media (max-height: 650px) { .onboarding { justify-content: flex-start; } .step-content { min-height: 190px; padding-top: 20px; } }
+@media (prefers-reduced-motion: reduce) { motion-background video { display: none; } .step-content, .progress span { transition: none; } }

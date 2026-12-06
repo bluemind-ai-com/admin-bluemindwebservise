@@ -7,18 +7,20 @@
   <meta name="description" content="BlueMind Workspace brings your business projects and team together in one place.">
   <title>BlueMind Workspace</title>
   <link rel="stylesheet" href="/home.css">
+  <script type="module" src="/workspace-ribbon.mjs"></script>
 </head>
 <body>
   <header class="header"><div class="header-inner">
     <a class="brand" href="/" aria-label="BlueMind Workspace home"><img src="/assets/brand.png" alt="" width="46" height="46"><span>BlueMind <small>Workspace</small></span></a>
-    <nav aria-label="Main navigation"><a class="nav-link" href="#workspace">Workspace</a><a class="nav-link" href="#features">Features</a><a class="nav-login" href="/login?lang=en">Login</a><a class="nav-start" href="/signup?lang=en">Get started <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a class="nav-link" href="#workspace">Workspace</a><a class="nav-link" href="#features">Features</a><a class="nav-login" href="/login?lang=en">Login</a><a class="nav-start" href="/get-started">Get started <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main>
     <section class="hero" id="workspace">
+      <workspace-ribbon aria-hidden="true"></workspace-ribbon>
       <div class="hero-inner"><div class="eyebrow"><span></span> A workspace for your business</div>
         <h1>BlueMind<br>Workspace</h1>
         <p>Bring your projects, people and business tools together in one place.</p>
-        <div class="hero-actions"><a class="button primary" href="/signup?lang=en">Get started <span aria-hidden="true">↗</span></a><a class="button secondary" href="/login?lang=en">Login</a></div>
+        <div class="hero-actions"><a class="button primary" href="/get-started">Get started <span aria-hidden="true">↗</span></a><a class="button secondary" href="/login?lang=en">Login</a></div>
       </div>
     </section>
     <section class="intro" id="features"><div class="intro-inner">
