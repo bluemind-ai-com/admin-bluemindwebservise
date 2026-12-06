@@ -4,10 +4,6 @@ const vertex = `attribute vec2 position;
 void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
 const fragment = `precision highp float;
 uniform vec2 resolution;
-uniform vec2 viewportSize;
-uniform float scrollOffset;
-uniform float heroHeight;
-uniform float sectionHeight;
 uniform float time;
 uniform float curve;
 uniform vec3 darkBlue;
@@ -15,9 +11,8 @@ uniform vec3 midBlue;
 uniform vec3 lightBlue;
 void main() {
   vec2 p = gl_FragCoord.xy / resolution;
-  float pageY = (1.0 - p.y) * viewportSize.y + scrollOffset;
-  float y = pageY / heroHeight;
-  float mobile = 1.0 - smoothstep(0.75, 1.25, viewportSize.x / heroHeight);
+  float y = 1.0 - p.y;
+  float mobile = 1.0 - smoothstep(0.75, 1.25, resolution.x / resolution.y);
   float drift = 0.014 * sin(time + y * 3.1) + 0.007 * sin(time * 0.63 - y * 5.2);
   float shape = curve * (0.20 * sin(y * 3.5 + time * 0.45) + 0.20 * sin(y * 1.9 - 0.5));
   float bend = smoothstep(0.0, 0.85, y);
@@ -25,13 +20,7 @@ void main() {
   float width = mix(mix(0.65, 0.29, bend), mix(0.48, 0.29, bend), mobile);
   width *= 1.0 - 0.04 * (1.0 - smoothstep(0.0, 0.45, y));
   width *= 1.0 + 0.045 * sin(time * 0.52 + y * 2.4);
-  float sectionY = max(0.0, (pageY - heroHeight) / sectionHeight);
-  float journey = smoothstep(0.0, 0.35, sectionY);
-  float route = 0.5 + 0.30 * cos(3.14159265 * sectionY + 0.11 * sin(sectionY * 0.7));
-  route += 0.025 * sin(sectionY * 1.35) + 0.012 * sin(time * 0.45 + sectionY * 1.8);
-  float routeWidth = 0.27 + 0.035 * sin(sectionY * 1.12 + 0.6) + 0.012 * sin(time * 0.52 + sectionY * 2.4);
-  left = mix(left, route - routeWidth * 0.5, journey);
-  width = mix(width, routeWidth, journey);
+  left += 0.30 * smoothstep(0.70, 1.0, y);
   float band = (p.x - left) / width;
   float edge = 2.0 / min(resolution.x, resolution.y);
   float coverage = smoothstep(0.0, edge, band) * (1.0 - smoothstep(1.0 - edge, 1.0, band));
@@ -73,24 +62,22 @@ class WorkspaceRibbon extends HTMLElement {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
     const position = gl.getAttribLocation(program, 'position');
     gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    this.uniforms = Object.fromEntries(['resolution', 'viewportSize', 'scrollOffset', 'heroHeight', 'sectionHeight', 'time', 'curve', 'darkBlue', 'midBlue', 'lightBlue'].map(name => [name, gl.getUniformLocation(program, name)]));
+    this.uniforms = Object.fromEntries(['resolution', 'time', 'curve', 'darkBlue', 'midBlue', 'lightBlue'].map(name => [name, gl.getUniformLocation(program, name)]));
     const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
     gl.uniform3fv(this.uniforms.darkBlue, rgb(settings.colors[0]));
     gl.uniform3fv(this.uniforms.midBlue, rgb(settings.colors[1]));
     gl.uniform3fv(this.uniforms.lightBlue, rgb(settings.colors[2]));
     gl.uniform1f(this.uniforms.curve, settings.curve);
     this.motion = matchMedia('(prefers-reduced-motion: reduce)');
-    this.resize = () => { const ratio = Math.min(devicePixelRatio || 1, 1.5); this.canvas.width = Math.max(1, Math.round(this.clientWidth * ratio)); this.canvas.height = Math.max(1, Math.round(this.clientHeight * ratio)); gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.uniform2f(this.uniforms.resolution, this.canvas.width, this.canvas.height); gl.uniform2f(this.uniforms.viewportSize, this.clientWidth, this.clientHeight); gl.uniform1f(this.uniforms.heroHeight, document.querySelector('.hero').offsetHeight || this.clientHeight); gl.uniform1f(this.uniforms.sectionHeight, document.querySelector('.future-section').offsetHeight || this.clientHeight); this.draw(); };
-    this.draw = () => { gl.uniform1f(this.uniforms.scrollOffset, window.scrollY); gl.uniform1f(this.uniforms.time, this.motion.matches ? 0 : performance.now() * 0.001 * settings.speed); gl.drawArrays(gl.TRIANGLES, 0, 6); };
+    this.resize = () => { const ratio = Math.min(devicePixelRatio || 1, 1.5); this.canvas.width = Math.max(1, Math.round(this.clientWidth * ratio)); this.canvas.height = Math.max(1, Math.round(this.clientHeight * ratio)); gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.uniform2f(this.uniforms.resolution, this.canvas.width, this.canvas.height); this.draw(); };
+    this.draw = () => { gl.uniform1f(this.uniforms.time, this.motion.matches ? 0 : performance.now() * 0.001 * settings.speed); gl.drawArrays(gl.TRIANGLES, 0, 6); };
     this.tick = () => { this.draw(); if (!this.motion.matches && !document.hidden && this.visible) this.frame = requestAnimationFrame(this.tick); };
     this.update = () => { cancelAnimationFrame(this.frame); this.tick(); };
     this.observer = new ResizeObserver(this.resize); this.observer.observe(this);
     this.intersection = new IntersectionObserver(entries => { this.visible = entries[0].isIntersecting; this.update(); }); this.intersection.observe(this);
     this.motion.addEventListener('change', this.update); document.addEventListener('visibilitychange', this.update);
-    this.onScroll = () => { if (this.motion.matches) this.draw(); };
-    window.addEventListener('scroll', this.onScroll, { passive: true });
     this.resize();
   }
-  disconnectedCallback() { cancelAnimationFrame(this.frame); this.observer?.disconnect(); this.intersection?.disconnect(); this.motion?.removeEventListener('change', this.update); document.removeEventListener('visibilitychange', this.update); window.removeEventListener('scroll', this.onScroll); }
+  disconnectedCallback() { cancelAnimationFrame(this.frame); this.observer?.disconnect(); this.intersection?.disconnect(); this.motion?.removeEventListener('change', this.update); document.removeEventListener('visibilitychange', this.update); }
 }
 customElements.define('workspace-ribbon', WorkspaceRibbon);
