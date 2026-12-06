@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
         { source: "/get-started", destination: "/get-started.html" },
         { source: "/forgot-password", destination: "/login.html" },
         { source: "/client", destination: "/client.html" },
+        { source: "/explore/:path*", destination: "/workspace-page.html" },
       ],
     };
   },

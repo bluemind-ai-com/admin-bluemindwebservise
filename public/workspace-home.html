@@ -7,13 +7,12 @@
   <meta name="description" content="BlueMind Workspace brings your business projects and team together in one place.">
   <title>BlueMind Workspace</title>
   <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/workspace-header.css">
+  <script type="module" src="/workspace-header.mjs"></script>
   <script type="module" src="/workspace-ribbon.mjs"></script>
 </head>
 <body>
-  <header class="header"><div class="header-inner">
-    <a class="brand" href="/" aria-label="BlueMind Workspace home"><img src="/assets/brand.png" alt="" width="46" height="46"><span>BlueMind <small>Workspace</small></span></a>
-    <nav aria-label="Main navigation"><a class="nav-link" href="#workspace">Workspace</a><a class="nav-link" href="#features">Features</a><a class="nav-login" href="/login?lang=en">Login</a><a class="nav-start" href="/get-started">Get started <span aria-hidden="true">↗</span></a></nav>
-  </div></header>
+  <workspace-header></workspace-header>
   <main>
     <section class="hero" id="workspace">
       <workspace-ribbon aria-hidden="true"></workspace-ribbon>
