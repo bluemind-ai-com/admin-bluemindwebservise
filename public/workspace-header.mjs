@@ -43,15 +43,22 @@ class WorkspaceHeader extends HTMLElement {
     this.media = matchMedia('(max-width: 1023px)');
     this.buttons = [...this.querySelectorAll('.top-button')];
     this.buttons.forEach(button => {
-      button.addEventListener('mouseenter', () => { if (!this.media.matches) { this.cancelClose(); this.open(button.dataset.section); } });
-      button.addEventListener('mouseleave', () => { if (!this.media.matches) this.scheduleClose(); });
-      button.addEventListener('click', event => { if (this.active === button.dataset.section) { if (event.detail === 0) this.close(); else this.cancelClose(); } else this.open(button.dataset.section); });
-      button.addEventListener('keydown', event => { if (event.key === 'ArrowDown') { event.preventDefault(); this.open(button.dataset.section); setTimeout(() => { if (this.active === button.dataset.section) this.content.querySelector('a')?.focus(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 340); } });
+      button.addEventListener('mouseenter', () => { if (!this.media.matches) this.open(button.dataset.section); });
+      button.addEventListener('click', event => { if (this.active === button.dataset.section) { if (event.detail === 0) this.close(); } else this.open(button.dataset.section); });
+      button.addEventListener('keydown', event => { if (event.key === 'ArrowDown') { event.preventDefault(); this.open(button.dataset.section); setTimeout(() => { if (this.active === button.dataset.section) this.content.querySelector('a')?.focus(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220); } });
     });
     this.toggle.addEventListener('click', () => this.active ? this.close() : this.open('mobile'));
-    this.panel.addEventListener('mouseenter', () => this.cancelClose());
-    this.panel.addEventListener('mouseleave', () => { if (!this.media.matches) this.scheduleClose(); });
-    this.shell.addEventListener('mouseleave', () => { if (!this.media.matches) { this.scheduleClose(); this.closeLanguages(); } });
+    this.shell.addEventListener('mouseleave', () => { if (!this.media.matches) this.closeLanguages(); });
+    this.onPointerMove = event => {
+      if (!this.active || this.media.matches || event.pointerType !== 'mouse') return;
+      const nav = this.querySelector('.site-nav').getBoundingClientRect();
+      const panel = this.panel.getBoundingClientRect();
+      const inNav = event.clientX >= nav.left && event.clientX <= nav.right && event.clientY >= nav.top && event.clientY <= nav.bottom;
+      const inPanel = event.clientX >= panel.left && event.clientX <= panel.right && event.clientY >= panel.top && event.clientY <= panel.bottom;
+      const inCorridor = event.clientX >= nav.left && event.clientX <= nav.right && event.clientY > nav.bottom && event.clientY < panel.top;
+      if (!inNav && !inPanel && !inCorridor) this.close();
+    };
+    document.addEventListener('pointermove', this.onPointerMove);
     this.backdrop.addEventListener('click', () => this.close());
     this.onKey = event => { if (event.key === 'Escape') { if (!this.languages.hidden && !this.languageSearch.disabled) { this.setSearchOpen(false); this.searchToggle.focus(); } else if (!this.languages.hidden) { this.closeLanguages(); this.langButton.focus(); } else if (this.active) { const focus = this.media.matches ? this.toggle : this.buttons.find(button => button.dataset.section === this.active); this.close(); focus?.focus(); } } };
     document.addEventListener('keydown', this.onKey);
@@ -76,8 +83,7 @@ class WorkspaceHeader extends HTMLElement {
   groups(section) { return Object.entries(menu[section]).map(([heading, labels]) => `<div class="panel-group"><h2>${heading}</h2><div class="panel-links">${labels.map(label => `<a href="${pathFor(section, label)}">${label}</a>`).join('')}</div></div>`).join(''); }
   open(section) {
     const previousSection = this.active;
-    this.cancelClose();
-    clearTimeout(this.openTimer); clearTimeout(this.settleTimer);
+    clearTimeout(this.settleTimer);
     this.active = section;
     this.content.dataset.columns = section === 'Solutions' ? '2' : '3';
     this.closeLanguages();
@@ -90,14 +96,11 @@ class WorkspaceHeader extends HTMLElement {
     this.content.querySelectorAll('.mobile-section > button').forEach(button => button.addEventListener('click', () => { const groups = button.nextElementSibling; const open = groups.hidden; this.content.querySelectorAll('.mobile-groups').forEach(item => { item.hidden = true; item.previousElementSibling.setAttribute('aria-expanded', 'false'); }); groups.hidden = !open; button.setAttribute('aria-expanded', String(open)); }));
     this.buttons.forEach(button => button.setAttribute('aria-expanded', String(button.dataset.section === section)));
     this.panel.setAttribute('aria-hidden', 'false'); this.shell.classList.add('is-open'); this.backdrop.classList.add('open');
-    const show = () => { if (this.active === section) this.panel.classList.add('open'); };
-    if (previousSection || matchMedia('(prefers-reduced-motion: reduce)').matches) show(); else this.openTimer = setTimeout(show, 120);
+    this.panel.classList.add('open');
     this.toggle.setAttribute('aria-expanded', String(section === 'mobile')); this.toggle.setAttribute('aria-label', section === 'mobile' ? 'Close menu' : 'Open menu'); this.toggle.innerHTML = section === 'mobile' ? closeIcon : menuIcon;
   }
-  cancelClose() { clearTimeout(this.closeTimer); }
-  scheduleClose() { if (!this.active) return; this.cancelClose(); this.closeTimer = setTimeout(() => this.close(), 1000); }
-  close() { this.cancelClose(); clearTimeout(this.openTimer); clearTimeout(this.settleTimer); const wasOpen = Boolean(this.active); this.active = null; this.panel.classList.remove('open'); this.panel.style.height = ''; this.panel.setAttribute('aria-hidden', 'true'); this.backdrop.classList.remove('open'); this.buttons.forEach(button => button.setAttribute('aria-expanded', 'false')); this.toggle.setAttribute('aria-expanded', 'false'); this.toggle.setAttribute('aria-label', 'Open menu'); this.toggle.innerHTML = menuIcon; const finish = () => { if (!this.active) this.shell.classList.remove('is-open'); }; if (wasOpen && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.settleTimer = setTimeout(finish, 200); else finish(); }
-  disconnectedCallback() { this.cancelClose(); clearTimeout(this.openTimer); clearTimeout(this.settleTimer); document.removeEventListener('keydown', this.onKey); document.removeEventListener('pointerdown', this.onOutside); this.media.removeEventListener('change', this.onResize); this.backdrop.remove(); }
+  close() { clearTimeout(this.settleTimer); const wasOpen = Boolean(this.active); this.active = null; this.panel.classList.remove('open'); this.panel.style.height = ''; this.panel.setAttribute('aria-hidden', 'true'); this.backdrop.classList.remove('open'); this.buttons.forEach(button => button.setAttribute('aria-expanded', 'false')); this.toggle.setAttribute('aria-expanded', 'false'); this.toggle.setAttribute('aria-label', 'Open menu'); this.toggle.innerHTML = menuIcon; const finish = () => { if (!this.active) this.shell.classList.remove('is-open'); }; if (wasOpen && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.settleTimer = setTimeout(finish, 200); else finish(); }
+  disconnectedCallback() { clearTimeout(this.settleTimer); document.removeEventListener('keydown', this.onKey); document.removeEventListener('pointerdown', this.onOutside); document.removeEventListener('pointermove', this.onPointerMove); this.media.removeEventListener('change', this.onResize); this.backdrop.remove(); }
 }
 customElements.define('workspace-header', WorkspaceHeader);
 const title = document.querySelector('#page-title');
