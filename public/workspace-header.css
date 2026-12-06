@@ -48,7 +48,7 @@ workspace-header .language-list button { direction: ltr; display: flex; align-it
 workspace-header .language-list button[aria-selected=true] { background: transparent; }
 workspace-header :where(.top-button, .sign-in, .icon-button, .mobile-toggle, .mobile-section > button, .panel-links a, .language-search-toggle, .language-list button) { transition: color 180ms ease, background-color 180ms ease; }
 workspace-header :where(.top-button, .sign-in, .icon-button, .mobile-toggle, .mobile-section > button, .panel-links a, .language-search-toggle, .language-list button):hover { background-color: #80BCE8; color: #102b4c; }
-workspace-header :is(.panel-links a, .language-list button, .mobile-section > button, .mobile-pricing):hover { background-color: transparent !important; }
+workspace-header :is(.panel-links a, .language-list button, .mobile-section > button, .mobile-pricing):not(:disabled):hover { background-color: transparent !important; }
 workspace-header :is(.menu-label, .language-list button > span:first-child) { position: relative; display: inline-block; width: fit-content; max-width: 100%; isolation: isolate; }
 workspace-header :is(.menu-label, .language-list button > span:first-child)::before { content: ''; position: absolute; z-index: -1; inset: -4px -6px; border-radius: 5px; background: rgba(128, 188, 232, .55); opacity: 0; transition: opacity 180ms ease; }
 @media (hover: hover) { workspace-header :is(.panel-links a, .language-list button, .mobile-section > button, .mobile-pricing):hover > :is(.menu-label, span:first-child)::before { opacity: 1; } }
