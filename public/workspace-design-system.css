@@ -1,0 +1,10 @@
+:root { --workspace-hover: #80BCE8; --workspace-hover-duration: 180ms; }
+
+@media (hover: hover) {
+  :where(a, button, [role="button"]):not(.site-brand) { transition: color var(--workspace-hover-duration) ease, background-color var(--workspace-hover-duration) ease, border-color var(--workspace-hover-duration) ease; }
+  :where(a, button, [role="button"]):not(.site-brand):not(:disabled):hover { background-color: var(--workspace-hover) !important; color: #102b4c !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, [role="button"]):not(.site-brand) { transition: none; }
+}

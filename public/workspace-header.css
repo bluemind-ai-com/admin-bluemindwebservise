@@ -10,7 +10,7 @@ workspace-header .site-brand small { display: block; margin-top: 4px; font-size:
 workspace-header .site-nav { display: flex; align-items: center; gap: 4px; flex: 1; }
 workspace-header button, workspace-header a { font: inherit; }
 workspace-header .top-button, workspace-header .icon-button, workspace-header .mobile-toggle { border: 0; background: transparent; color: #101820; min-height: 44px; cursor: pointer; }
-workspace-header .top-button { padding: 0 11px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+workspace-header .top-button { padding: 0 11px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 workspace-header .top-button .chevron { width: 14px; height: 14px; transition: transform 180ms ease; }
 workspace-header .top-button[aria-expanded=true] .chevron { transform: rotate(180deg); }
 workspace-header .top-button[aria-expanded=true] { color: #287cba; }
@@ -21,14 +21,15 @@ workspace-header .mobile-toggle { width: 44px; display: grid; place-items: cente
 workspace-header svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.8; }
 workspace-header .mobile-toggle { display: none; }
 workspace-header .site-panel { position: absolute; top: 100%; left: 50%; width: min(920px, calc(100vw - 40px)); height: 420px; background: #fff; border: 1px solid #eef2f5; border-radius: 6px; box-shadow: 0 12px 30px #102b4c14; overflow: hidden; opacity: 0; visibility: hidden; transform: translate(-50%, -8px); transition: opacity 200ms ease, transform 200ms ease, visibility 200ms; }
-workspace-header .site-panel.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+workspace-header .site-panel.open { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 50ms, 50ms, 0ms; }
 workspace-header .panel-content { padding: 28px 40px 32px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
 workspace-header .panel-content[data-columns="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
 workspace-header .panel-group h2 { margin: 0 0 12px; font-size: 14px; line-height: 1.3; color: #111; }
 workspace-header .panel-links { display: grid; gap: 2px; }
 workspace-header .panel-links a { display: block; padding: 9px 10px; margin-left: -10px; border-radius: 4px; color: #173c60; font-size: 14px; text-decoration: none; }
 workspace-header .panel-links a:focus-visible { background: #eef6fc; color: #173c60; }
-workspace-header .language-menu { position: absolute; right: 40px; top: 100%; width: min(480px, calc(100vw - 32px)); max-height: min(590px, calc(100dvh - 105px)); display: flex; flex-direction: column; background: #fff; border: 1px solid #dfe8ef; box-shadow: 0 12px 30px #102b4c1c; border-radius: 6px; padding: 20px; animation: language-enter 180ms ease-out both; }
+workspace-header .language-menu { position: absolute; right: 40px; top: 100%; width: min(480px, calc(100vw - 32px)); max-height: min(590px, calc(100dvh - 105px)); display: flex; flex-direction: column; background: #fff; border: 1px solid #dfe8ef; box-shadow: 0 12px 30px #102b4c1c; border-radius: 6px; padding: 20px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 200ms ease, transform 200ms ease, visibility 200ms; }
+workspace-header .language-menu.open { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 50ms, 50ms, 0ms; }
 workspace-header .language-menu[hidden] { display: none; }
 workspace-header .language-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; min-width: 0; }
 workspace-header .language-heading h2 { flex: none; }
@@ -48,8 +49,6 @@ workspace-header .language-list button[aria-selected=true] { background: #eef6fc
 workspace-header .language-list button[aria-selected=true]:hover { background: #80BCE8; color: #102b4c; }
 workspace-header :where(.top-button, .sign-in, .icon-button, .mobile-toggle, .mobile-section > button, .panel-links a, .language-search-toggle, .language-list button) { transition: color 180ms ease, background-color 180ms ease; }
 workspace-header :where(.top-button, .sign-in, .icon-button, .mobile-toggle, .mobile-section > button, .panel-links a, .language-search-toggle, .language-list button):hover { background-color: #80BCE8; color: #102b4c; }
-workspace-header .site-brand:hover { color: #80BCE8; transition: color 180ms ease; }
-@keyframes language-enter { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
 workspace-header :where(button,a):focus-visible { outline: 3px solid #398cc5; outline-offset: 2px; }
 .site-backdrop { position: fixed; inset: 0; z-index: 19; background: #102b4c1a; backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity 180ms ease, visibility 180ms; }
 .site-backdrop.open { opacity: 1; visibility: visible; }
@@ -65,6 +64,7 @@ workspace-header :where(button,a):focus-visible { outline: 3px solid #398cc5; ou
   workspace-header .site-panel { width: 100%; height: auto; max-height: calc(100dvh - 76px); overflow-y: auto; }
   workspace-header .panel-content { display: block; padding: 8px 20px 24px; }
   workspace-header .mobile-section > button { width: 100%; min-height: 48px; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; color: #101820; font-weight: 600; text-align: left; }
+  workspace-header .mobile-pricing { display: flex; align-items: center; min-height: 48px; color: #101820; font-weight: 600; text-decoration: none; }
   workspace-header .mobile-groups { padding: 8px 10px 20px; }
   workspace-header .mobile-groups[hidden] { display: none; }
   workspace-header .panel-group { margin: 16px 0; }
@@ -72,4 +72,4 @@ workspace-header :where(button,a):focus-visible { outline: 3px solid #398cc5; ou
 }
 @media(max-width: 350px) { workspace-header .language-label { display: none; } }
 @media(max-width: 350px) { workspace-header .site-bar { padding-inline: 12px; } workspace-header .site-actions { gap: 0; } workspace-header .site-brand { font-size: 15px; } workspace-header .sign-in { padding-inline: 6px; } }
-@media(prefers-reduced-motion: reduce) { workspace-header .site-shell, workspace-header .site-panel, .site-backdrop, workspace-header .language-search-control, workspace-header .language-search-wrap { transition: none; } workspace-header .language-menu { animation: none; } }
+@media(prefers-reduced-motion: reduce) { workspace-header .site-shell, workspace-header .site-panel, workspace-header .language-menu, .site-backdrop, workspace-header .language-search-control, workspace-header .language-search-wrap { transition: none; } }
