@@ -21,6 +21,7 @@ const previousSections = { 'API Reference': 'Developers', 'Developer Documentati
 const pathFor = (section, label) => `/explore/${slug(previousSections[label] || section)}/${slug(label)}`;
 const allPages = Object.entries(menu).flatMap(([section, groups]) => Object.values(groups).flat().map(label => ({ label, path: pathFor(section, label) })));
 allPages.push({ label: 'Pricing & Plans', path: pathFor('Pricing', 'Pricing & Plans') });
+['Connect', 'Vault', 'Marketing', 'Studio', 'Agent', 'Drive', 'Calendar'].forEach(name => allPages.push({ label: `BlueMind ${name}`, path: `/explore/products/bluemind-${name.toLowerCase()}` }));
 const globe = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9Z"/></svg>';
 const chevron = '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>';
 const menuIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>';

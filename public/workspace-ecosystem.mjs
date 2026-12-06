@@ -1,0 +1,84 @@
+const icons = {
+  workspace: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  ai: '<path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3zM20 3v3M21.5 4.5h-3"/>',
+  pay: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 14h2"/>',
+  connect: '<path d="M16 10a2 2 0 0 1-2 2H7l-4 3V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2zM19 8h1a2 2 0 0 1 2 2v10l-4-3h-7a2 2 0 0 1-2-2"/>',
+  vault: '<path d="M12 22c5-2 8-5 8-9V6c-3 0-6-2-8-3-2 1-5 3-8 3v7c0 4 3 7 8 9zM9 12l2 2 4-4"/>',
+  marketing: '<path d="M11 6c4 0 7-1 10-3v14c-3-2-6-3-10-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM6 14l2 7h3l-1-7"/>',
+  studio: '<path d="M12 22a10 10 0 1 1 10-10 4 4 0 0 1-4 4h-3a2 2 0 0 0-1.6 3.2l.2.3A1.5 1.5 0 0 1 12 22zM7 12h.01M9 7h.01M14 6h.01M18 10h.01"/>',
+  agent: '<path d="M12 8V4H8M2 14h2M20 14h2M9 13v2M15 13v2"/><rect x="4" y="8" width="16" height="12" rx="2"/>',
+  drive: '<path d="M3 5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>',
+};
+
+const products = [
+  ['Workspace', 'Organize your work, people and projects.', '/explore/products/about-workspace'],
+  ['AI', 'Explore intelligent assistance for your business.', '/explore/products/about-bluemind-ai'],
+  ['Pay', 'Explore payments, invoices and subscriptions.', '/explore/products/about-bluemind-pay'],
+  ['Connect', 'Bring conversations and collaboration together.', '/explore/products/bluemind-connect'],
+  ['Vault', 'A place for important business information.', '/explore/products/bluemind-vault'],
+  ['Marketing', 'Plan and organize your marketing activity.', '/explore/products/bluemind-marketing'],
+  ['Studio', 'A space for creative work and ideas.', '/explore/products/bluemind-studio'],
+  ['Agent', 'Explore assistance for everyday tasks.', '/explore/products/bluemind-agent'],
+  ['Drive', 'A place for your business files.', '/explore/products/bluemind-drive'],
+  ['Calendar', 'Keep plans and important dates together.', '/explore/products/bluemind-calendar'],
+];
+
+const map = document.querySelector('#ecosystem-map');
+if (map) {
+  const lines = map.querySelector('.ecosystem-lines');
+  const center = map.querySelector('.ecosystem-center');
+  const slots = products.map(([name, description, href], index) => {
+    const slot = document.createElement('div');
+    const row = Math.floor(index / 2);
+    slot.className = `ecosystem-slot ${index % 2 ? 'right' : 'left'}`;
+    slot.style.setProperty('--offset', `${[48, 24, 0, 24, 48][row]}px`);
+    slot.style.gridRow = String(row + 1);
+    slot.dataset.desktopRow = String(row + 1);
+    slot.dataset.mobileRow = String(row < 2 ? row + 1 : row + 2);
+    slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><p>${description}</p><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
+    map.append(slot);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    lines.append(line);
+    return { slot, line, card: slot.querySelector('.ecosystem-card'), trigger: slot.querySelector('button'), details: slot.querySelector('.ecosystem-details') };
+  });
+  let active = null;
+  let pointerType = '';
+  let suppressFocus = false;
+  const activate = item => {
+    active = item;
+    slots.forEach(entry => {
+      const selected = entry === item;
+      entry.card.classList.toggle('active', selected);
+      entry.line.classList.toggle('active', selected);
+      entry.trigger.setAttribute('aria-expanded', String(selected));
+      entry.details.inert = !selected;
+    });
+  };
+  slots.forEach(item => {
+    item.slot.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') activate(item); });
+    item.slot.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !item.slot.contains(document.activeElement)) activate(null); });
+    item.trigger.addEventListener('pointerdown', event => { pointerType = event.pointerType; });
+    item.trigger.addEventListener('click', event => activate(event.detail && pointerType === 'mouse' ? item : active === item ? null : item));
+    item.trigger.addEventListener('focus', () => { if (!suppressFocus && item.trigger.matches(':focus-visible')) activate(item); });
+    item.slot.addEventListener('focusout', event => { if (!item.slot.contains(event.relatedTarget) && !item.slot.matches(':hover')) activate(null); });
+  });
+  document.addEventListener('pointerdown', event => { if (!map.contains(event.target)) activate(null); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && active) { const trigger = active.trigger; activate(null); suppressFocus = true; trigger.focus(); suppressFocus = false; } });
+  const layout = () => {
+    const mobile = matchMedia('(max-width: 900px)').matches;
+    slots.forEach(item => { item.slot.style.gridRow = mobile ? item.slot.dataset.mobileRow : item.slot.dataset.desktopRow; });
+    const base = map.getBoundingClientRect(), hub = center.getBoundingClientRect();
+    lines.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
+    slots.forEach(item => {
+      const rect = item.trigger.getBoundingClientRect();
+      item.line.setAttribute('x1', hub.left + hub.width / 2 - base.left);
+      item.line.setAttribute('y1', hub.top + hub.height / 2 - base.top);
+      item.line.setAttribute('x2', rect.left + rect.width / 2 - base.left);
+      item.line.setAttribute('y2', rect.top + rect.height / 2 - base.top);
+    });
+  };
+  new ResizeObserver(layout).observe(map);
+  window.addEventListener('resize', layout);
+  layout();
+}
