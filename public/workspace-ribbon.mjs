@@ -1,4 +1,4 @@
-const settings = { speed: 0.32, curve: 0.15, colors: ['#0E4082', '#4494D8', '#80BCE8'] };
+const settings = { speed: 0.368, curve: 0.15, colors: ['#0E4082', '#4494D8', '#80BCE8'] };
 
 const vertex = `attribute vec2 position;
 void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
@@ -32,7 +32,7 @@ void main() {
   color = mix(color, mix(midBlue, lightBlue, 0.35), foldBand * 0.48);
   float fold = 0.016 * sin(band * 12.0 + y * 2.4 + time * 0.7);
   color = clamp(color + fold, 0.0, 1.0);
-  float readability = mix(0.28, 1.0, smoothstep(0.36, 0.74, p.x));
+  float readability = mix(0.78, 1.0, smoothstep(0.36, 0.74, p.x));
   readability = mix(1.0, readability, smoothstep(0.0, 0.20, y));
   gl_FragColor = vec4(mix(vec3(1.0), color, coverage * readability), 1.0);
 }`;
