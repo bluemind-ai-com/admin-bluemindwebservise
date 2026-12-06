@@ -4,13 +4,19 @@ const menu = {
     'BlueMind AI': ['About BlueMind AI', 'AI Assistant', 'AI for Business'],
     'BlueMind Pay': ['About BlueMind Pay', 'Online Payments', 'Invoices', 'Subscriptions'],
   },
-  Solutions: { Solutions: ['Restaurants', 'E-commerce & Retail', 'Business & Enterprise'] },
-  Developers: { Developers: ['API Reference', 'Developer Documentation', 'Integrations & Webhooks'] },
-  Resources: { Resources: ['Help Center', 'FAQ', 'Security', 'Data Protection', 'About BlueMind'] },
-  Pricing: { Pricing: ['Pricing & Plans'] },
+  Solutions: {
+    'Business Solutions': ['Restaurants', 'E-commerce & Retail', 'Business & Enterprise'],
+    Developers: ['API Reference', 'Developer Documentation', 'Integrations & Webhooks'],
+  },
+  Resources: {
+    Support: ['Help Center', 'FAQ'],
+    Security: ['Security', 'Data Protection'],
+    'Company & Plans': ['About BlueMind', 'Pricing & Plans'],
+  },
 };
 const slug = value => value.toLowerCase().replaceAll('&', 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const pathFor = (section, label) => `/explore/${slug(section)}/${slug(label)}`;
+const previousSections = { 'API Reference': 'Developers', 'Developer Documentation': 'Developers', 'Integrations & Webhooks': 'Developers', 'Pricing & Plans': 'Pricing' };
+const pathFor = (section, label) => `/explore/${slug(previousSections[label] || section)}/${slug(label)}`;
 const allPages = Object.entries(menu).flatMap(([section, groups]) => Object.values(groups).flat().map(label => ({ label, path: pathFor(section, label) })));
 const globe = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.5 4 5.7 4 9s-1 6.5-4 9c-3-2.5-4-5.7-4-9s1-6.5 4-9Z"/></svg>';
 const menuIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>';
@@ -49,6 +55,7 @@ class WorkspaceHeader extends HTMLElement {
   open(section) {
     const previousHeight = this.active && section !== 'mobile' ? this.panel.getBoundingClientRect().height : 0;
     this.active = section;
+    this.content.dataset.columns = section === 'Solutions' ? '2' : '3';
     this.languages.hidden = true; this.langButton.setAttribute('aria-expanded', 'false');
     this.content.innerHTML = section === 'mobile' ? Object.keys(menu).map(name => `<div class="mobile-section"><button type="button" aria-expanded="false">${name}<span aria-hidden="true">+</span></button><div class="mobile-groups" hidden>${this.groups(name)}</div></div>`).join('') : this.groups(section);
     if (section !== 'mobile') { const nextHeight = this.content.getBoundingClientRect().height + 1; this.panel.style.height = `${previousHeight || nextHeight}px`; requestAnimationFrame(() => { if (this.active === section) this.panel.style.height = `${nextHeight}px`; }); } else this.panel.style.height = '';
