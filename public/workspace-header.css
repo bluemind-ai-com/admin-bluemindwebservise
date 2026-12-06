@@ -1,7 +1,8 @@
 workspace-header { display: block; position: absolute; z-index: 20; inset: 0 0 auto; color: #101820; font-family: 'Segoe UI', Arial, sans-serif; }
 workspace-header * { box-sizing: border-box; }
 workspace-header .site-shell { position: relative; max-width: 1320px; margin: auto; border-radius: 0 0 6px 6px; transition: background-color 200ms ease, box-shadow 200ms ease; }
-workspace-header .site-shell:hover, workspace-header .site-shell:focus-within, workspace-header .site-shell.is-open { background: #fff; box-shadow: 0 8px 28px #11243b12; }
+workspace-header .site-shell.is-open { background: #fff; box-shadow: 0 8px 28px #11243b12; }
+@media (hover: hover) { workspace-header .site-shell:hover { background: #fff; box-shadow: 0 8px 28px #11243b12; } }
 workspace-header .site-bar { min-height: 90px; padding: 18px 40px; display: flex; align-items: center; gap: 42px; }
 workspace-header .site-brand { display: flex; align-items: center; gap: 9px; color: #102b4c; text-decoration: none; flex: 0 0 auto; font-size: 19px; font-weight: 700; line-height: 1.1; }
 workspace-header .site-brand img { width: 46px; height: 46px; object-fit: contain; }
