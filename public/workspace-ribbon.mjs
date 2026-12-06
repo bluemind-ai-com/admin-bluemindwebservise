@@ -18,22 +18,16 @@ void main() {
   float bend = smoothstep(0.0, 0.85, y);
   float left = mix(0.19, 0.56, mobile) + mix(0.56, 0.31, mobile) * bend + shape + drift;
   float width = mix(mix(0.65, 0.29, bend), mix(0.48, 0.29, bend), mobile);
+  width *= 1.0 - 0.12 * (1.0 - smoothstep(0.0, 0.55, y));
   width *= 1.0 + 0.045 * sin(time * 0.52 + y * 2.4);
   float band = (p.x - left) / width;
   float edge = 2.0 / min(resolution.x, resolution.y);
   float coverage = smoothstep(0.0, edge, band) * (1.0 - smoothstep(1.0 - edge, 1.0, band));
   float firstFold = 0.30 + 0.07 * sin(y * 3.4 + time * 0.58);
   float secondFold = 0.67 + 0.06 * sin(y * 3.2 - time * 0.48);
-  vec3 color = mix(lightBlue, midBlue, smoothstep(firstFold - 0.10, firstFold + 0.10, band));
-  color = mix(color, darkBlue, smoothstep(secondFold - 0.08, secondFold + 0.08, band));
-  float foldCenter = 0.79 - 0.17 * smoothstep(0.25, 0.95, y) + 0.025 * sin(time * 0.6 + y * 4.0);
-  float foldBand = (1.0 - smoothstep(0.04, 0.12, abs(band - foldCenter))) * smoothstep(0.08, 0.5, y);
-  color = mix(color, mix(midBlue, lightBlue, 0.35), foldBand * 0.48);
-  float fold = 0.016 * sin(band * 12.0 + y * 2.4 + time * 0.7);
-  color = clamp(color + fold, 0.0, 1.0);
-  float readability = mix(0.28, 1.0, smoothstep(0.36, 0.74, p.x));
-  readability *= mix(0.46, 1.0, smoothstep(0.03, 0.20, y));
-  gl_FragColor = vec4(mix(vec3(1.0), color, coverage * readability), 1.0);
+  vec3 color = mix(lightBlue, midBlue, smoothstep(firstFold - 0.002, firstFold + 0.002, band));
+  color = mix(color, darkBlue, smoothstep(secondFold - 0.002, secondFold + 0.002, band));
+  gl_FragColor = vec4(mix(vec3(1.0), color, coverage), 1.0);
 }`;
 
 class WorkspaceRibbon extends HTMLElement {
