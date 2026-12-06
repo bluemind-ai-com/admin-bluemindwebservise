@@ -4,7 +4,7 @@ workspace-header .site-shell { position: relative; max-width: 1320px; margin: au
 workspace-header .site-shell.is-open { background: #fff; box-shadow: 0 8px 28px #11243b12; }
 @media (hover: hover) { workspace-header .site-shell:hover { background: #fff; box-shadow: 0 8px 28px #11243b12; } }
 workspace-header .site-bar { min-height: 90px; padding: 18px 40px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
-workspace-header .site-brand { display: flex; align-items: center; gap: 10px; color: #102b4c; text-decoration: none; width: fit-content; font-size: 21px; font-weight: 700; line-height: 1.1; }
+workspace-header .site-brand, workspace-header .site-brand:hover, workspace-header .site-brand:active, workspace-header .site-brand:visited { display: flex; align-items: center; gap: 10px; color: #0E4082; text-decoration: none; width: fit-content; font-size: 21px; font-weight: 700; line-height: 1.1; }
 workspace-header .site-brand img { width: 54px; height: 54px; object-fit: contain; }
 workspace-header .site-brand small { display: block; margin-top: 4px; font-size: 14px; font-weight: 500; }
 workspace-header .site-nav { display: flex; align-items: center; gap: 4px; flex: 1; }
