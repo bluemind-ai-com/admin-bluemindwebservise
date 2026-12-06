@@ -17,3 +17,7 @@ export const languages = [
   ['xh','isiXhosa'], ['yo','Yorùbá'], ['ig','Igbo'], ['rw','Ikinyarwanda'], ['sn','ChiShona'], ['ny','Chichewa'],
   ['om','Afaan Oromoo'], ['ti','ትግርኛ'], ['sd','سنڌي','rtl'], ['ug','ئۇيغۇرچە','rtl'], ['yi','ייִדיש','rtl'],
 ].map(([code, name, direction = 'ltr']) => ({ code, name, direction }));
+
+const orderedCodes = ['en','es','zh','hi','ar','pt','fr','de','ja','ru','bn','ko','it','tr','id','vi','sv','nl','pl','uk','fa','ur','th','sw','af','sq','am','az','bg','ca','hr','cs','da','et','fi','fil','el','gu','ha','he','hu','is','kn','kk','km','lt','lv','ms','ml','mr','ne','no','pa','ro','sr','si','sk','sl','so','ta','te','uz','yo','zu'];
+languages.sort((a, b) => orderedCodes.indexOf(a.code) - orderedCodes.indexOf(b.code));
+languages.splice(0, languages.findIndex(item => orderedCodes.includes(item.code)));
