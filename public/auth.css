@@ -20,8 +20,8 @@ h1 { margin: 0 0 26px; font-size: 26px; line-height: 1.35; font-weight: 650; tex
 input { font: inherit; font-size: 16px; height: 48px; width: 100%; border: 1px solid #b9ccdc; border-radius: 999px; background: #fff; color: #142d4e; padding: 10px 18px; transition: border-color 160ms ease; }
 input::placeholder { color: #62768c; opacity: 1; }
 :where(input, select, button, a):focus-visible { outline: 3px solid #3289c6; outline-offset: 3px; }
-input:focus { border-color: #24699f; }
 input:hover { border-color: #7a9fbf; }
+input:focus { border-color: #b9ccdc; }
 button { font: inherit; cursor: pointer; }
 .primary { width: 100%; min-height: 48px; border: 1px solid #142d4e; border-radius: 999px; background: #142d4e; color: #fff; font-size: 16px; font-weight: 600; padding: 10px 18px; transition: background-color 160ms ease; }
 .primary:hover { background: #20466e; }

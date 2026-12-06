@@ -1,5 +1,9 @@
 :root { --workspace-hover: #80BCE8; --workspace-hover-duration: 180ms; }
 
+:where(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus { outline: none; box-shadow: none; }
+html[data-input-modality="keyboard"] :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select):focus-visible { outline: 2px solid #697b89; outline-offset: 2px; }
+html[data-input-modality="keyboard"] workspace-header .language-search-wrap input:focus-visible { outline: none; }
+
 @media (hover: hover) {
   :where(a, button, [role="button"]):not(.site-brand) { transition: color var(--workspace-hover-duration) ease, background-color var(--workspace-hover-duration) ease, border-color var(--workspace-hover-duration) ease; }
   :where(a, button, [role="button"]):not(.site-brand):not(:disabled):hover { background-color: var(--workspace-hover) !important; color: #102b4c !important; }
