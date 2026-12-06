@@ -1,3 +1,5 @@
+import { languages } from './workspace-languages.mjs';
+
 const menu = {
   Products: {
     'BlueMind Workspace': ['About Workspace', 'Website Management', 'Products & Orders', 'Business Planning', 'Team Management', 'Team Communication', 'Analytics', 'Advertising'],
@@ -32,6 +34,9 @@ class WorkspaceHeader extends HTMLElement {
     this.toggle = this.querySelector('.mobile-toggle');
     this.langButton = this.querySelector('.icon-button');
     this.languages = this.querySelector('.language-menu');
+    this.languages.innerHTML = `<h2>Select your language</h2><label class="language-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m16 16 4 4"/></svg><input type="search" placeholder="Search languages" aria-label="Search languages" autocomplete="off"></label><p class="language-notice">Language preference only. Site translations are not yet available.</p><div class="language-list" role="listbox" aria-label="Languages"></div><p class="language-empty" hidden>No languages found.</p>`;
+    this.languageList = this.querySelector('.language-list');
+    this.languageSearch = this.querySelector('.language-search input');
     this.backdrop = document.createElement('div'); this.backdrop.className = 'site-backdrop'; this.backdrop.setAttribute('aria-hidden', 'true'); this.after(this.backdrop);
     this.media = matchMedia('(max-width: 1023px)');
     this.buttons = [...this.querySelectorAll('.top-button')];
@@ -41,24 +46,32 @@ class WorkspaceHeader extends HTMLElement {
       button.addEventListener('keydown', event => { if (event.key === 'ArrowDown') { event.preventDefault(); this.open(button.dataset.section); this.content.querySelector('a')?.focus(); } });
     });
     this.toggle.addEventListener('click', () => this.active ? this.close() : this.open('mobile'));
-    this.shell.addEventListener('mouseleave', () => { if (!this.media.matches) this.close(); });
+    this.shell.addEventListener('mouseleave', () => { if (!this.media.matches) { this.close(); this.closeLanguages(); } });
     this.backdrop.addEventListener('click', () => this.close());
-    this.onKey = event => { if (event.key === 'Escape') { if (!this.languages.hidden) { this.languages.hidden = true; this.langButton.setAttribute('aria-expanded', 'false'); this.langButton.focus(); } else if (this.active) { const focus = this.media.matches ? this.toggle : this.buttons.find(button => button.dataset.section === this.active); this.close(); focus?.focus(); } } };
+    this.onKey = event => { if (event.key === 'Escape') { if (!this.languages.hidden) { this.closeLanguages(); this.langButton.focus(); } else if (this.active) { const focus = this.media.matches ? this.toggle : this.buttons.find(button => button.dataset.section === this.active); this.close(); focus?.focus(); } } };
     document.addEventListener('keydown', this.onKey);
-    this.langButton.addEventListener('click', () => { const opened = this.languages.hidden; this.close(); this.languages.hidden = !opened; this.langButton.setAttribute('aria-expanded', String(opened)); });
-    const updateLanguage = language => { this.querySelector('.sign-in').href = `/login?lang=${language}`; this.querySelector('.language-label').textContent = ({ en: 'English', sv: 'Svenska', ar: 'العربية' })[language] || 'English'; };
-    this.languages.addEventListener('click', event => { const button = event.target.closest('[data-lang]'); if (!button) return; localStorage.setItem('workspace-language', button.dataset.lang); updateLanguage(button.dataset.lang); this.languages.hidden = true; this.langButton.setAttribute('aria-expanded', 'false'); this.langButton.focus(); });
-    updateLanguage(localStorage.getItem('workspace-language') || 'en');
-    this.onOutside = event => { if (!this.contains(event.target)) { this.close(); this.languages.hidden = true; this.langButton.setAttribute('aria-expanded', 'false'); } };
+    this.selectedLanguage = languages.find(item => item.code === localStorage.getItem('workspace-language'))?.code || 'en';
+    this.updateLanguage(); this.renderLanguages();
+    this.langButton.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) this.openLanguages(); });
+    this.langButton.addEventListener('click', () => { if (this.languages.hidden) this.openLanguages(true); else if (matchMedia('(hover: hover)').matches) this.languageSearch.focus({ preventScroll: true }); else this.closeLanguages(); });
+    this.languageSearch.addEventListener('input', () => this.renderLanguages());
+    this.languageSearch.addEventListener('keydown', event => { if (event.key === 'ArrowDown') { event.preventDefault(); this.languageList.querySelector('[role=option]')?.focus(); } });
+    this.languageList.addEventListener('keydown', event => { if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return; const buttons = [...this.languageList.querySelectorAll('[role=option]')]; const index = buttons.indexOf(document.activeElement); if (index < 0) return; event.preventDefault(); buttons[(index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length]?.focus(); });
+    this.languageList.addEventListener('click', event => { const button = event.target.closest('[data-lang]'); if (!button) return; this.selectedLanguage = button.dataset.lang; localStorage.setItem('workspace-language', this.selectedLanguage); this.updateLanguage(); this.renderLanguages(); this.closeLanguages(); this.langButton.focus(); });
+    this.onOutside = event => { if (!this.contains(event.target)) { this.close(); this.closeLanguages(); } };
     document.addEventListener('pointerdown', this.onOutside);
-    this.onResize = () => this.close(); this.media.addEventListener('change', this.onResize);
+    this.onResize = () => { this.close(); this.closeLanguages(); }; this.media.addEventListener('change', this.onResize);
   }
+  updateLanguage() { const selected = languages.find(item => item.code === this.selectedLanguage); this.querySelector('.language-label').textContent = selected.name; this.querySelector('.sign-in').href = `/login?lang=${['en', 'sv', 'ar'].includes(selected.code) ? selected.code : 'en'}`; }
+  renderLanguages() { const query = this.languageSearch.value.trim().toLocaleLowerCase(); const results = languages.filter(item => `${item.name} ${item.code}`.toLocaleLowerCase().includes(query)); this.languageList.replaceChildren(...results.map(item => { const button = document.createElement('button'); button.type = 'button'; button.dataset.lang = item.code; button.lang = item.code; button.dir = item.direction; button.setAttribute('role', 'option'); button.setAttribute('aria-selected', String(item.code === this.selectedLanguage)); const label = document.createElement('span'); label.textContent = item.name; button.append(label); if (item.code === this.selectedLanguage) { const mark = document.createElement('span'); mark.textContent = '✓'; mark.setAttribute('aria-hidden', 'true'); button.append(mark); } return button; })); this.querySelector('.language-empty').hidden = results.length > 0; }
+  openLanguages(focus = false) { this.close(); this.languages.hidden = false; this.langButton.setAttribute('aria-expanded', 'true'); if (focus) this.languageSearch.focus({ preventScroll: true }); }
+  closeLanguages() { this.languages.hidden = true; this.langButton.setAttribute('aria-expanded', 'false'); }
   groups(section) { return Object.entries(menu[section]).map(([heading, labels]) => `<div class="panel-group"><h2>${heading}</h2><div class="panel-links">${labels.map(label => `<a href="${pathFor(section, label)}">${label}</a>`).join('')}</div></div>`).join(''); }
   open(section) {
     const previousSection = this.active;
     this.active = section;
     this.content.dataset.columns = section === 'Solutions' ? '2' : '3';
-    this.languages.hidden = true; this.langButton.setAttribute('aria-expanded', 'false');
+    this.closeLanguages();
     this.content.innerHTML = section === 'mobile' ? Object.keys(menu).map(name => `<div class="mobile-section"><button type="button" aria-expanded="false">${name}<span aria-hidden="true">+</span></button><div class="mobile-groups" hidden>${this.groups(name)}</div></div>`).join('') : this.groups(section);
     if (section !== 'mobile' && previousSection && previousSection !== section && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const direction = Object.keys(menu).indexOf(section) > Object.keys(menu).indexOf(previousSection) ? 1 : -1;
