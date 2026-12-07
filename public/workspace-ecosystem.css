@@ -1,4 +1,4 @@
-.ecosystem { position: relative; z-index: 1; background: #fff; padding: 88px 24px 104px; }
+.ecosystem { position: relative; z-index: 1; background: transparent; padding: 320px 64px 320px; }
 .ecosystem-inner { max-width: 1080px; margin: auto; }
 .ecosystem h2 { max-width: none; margin: 0; text-align: center; color: #102b4c; font-size: 48px; }
 .ecosystem-intro { max-width: 720px; margin: 16px auto 48px; text-align: center; color: #102b4c; font-size: 18px; line-height: 1.55; }
@@ -33,7 +33,7 @@
 .ecosystem .ecosystem-details a:not(:disabled):hover { background-color: transparent !important; color: #4494d8 !important; }
 .ecosystem :is(button, a):focus-visible { outline: 2px solid #0e4082; outline-offset: 3px; }
 @media (max-width: 900px) {
-  .ecosystem { padding: 64px 16px 76px; }
+  .ecosystem { padding: 240px 24px 240px; }
   .ecosystem h2 { font-size: 32px; }
   .ecosystem-intro { margin-bottom: 36px; font-size: 16px; }
   .ecosystem-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(2, 120px) 190px repeat(3, 120px); gap: 0 12px; }
