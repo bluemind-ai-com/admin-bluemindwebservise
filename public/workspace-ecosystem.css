@@ -4,9 +4,10 @@
 .ecosystem-intro { max-width: 720px; margin: 16px auto 48px; text-align: center; color: #102b4c; font-size: 18px; line-height: 1.55; }
 .ecosystem-map { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr); grid-template-rows: repeat(5, 110px); column-gap: 16px; align-items: start; }
 .ecosystem-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ecosystem-lines path { fill: none; stroke: #80bce8; stroke-width: 1.5; transition: stroke 200ms ease, stroke-width 200ms ease; }
+.ecosystem-lines > path { fill: none; stroke: #69aade; stroke-width: 1.8; transition: stroke 200ms ease, stroke-width 200ms ease; }
 .ecosystem-lines path.active { stroke: #4494d8; stroke-width: 2; }
-.ecosystem-lines .energy-pulse { fill: #0e4082; opacity: 0; pointer-events: none; }
+.ecosystem-lines .energy-pulse { fill: #0e4082; pointer-events: none; }
+.ecosystem-lines .energy-tail { fill: url(#ecosystem-energy-tail); stroke: none; }
 .ecosystem-center { grid-column: 2; grid-row: 3; z-index: 1; align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; width: 190px; height: 190px; padding: 16px; border: 1.5px solid #80bce8; border-radius: 50%; background: #fff; color: #0e4082; font-size: 16px; text-align: center; }
 .ecosystem-center img { width: 70px; height: 70px; object-fit: contain; }
 .ecosystem-slot { position: relative; z-index: 1; width: min(100%, 256px); height: 106px; }

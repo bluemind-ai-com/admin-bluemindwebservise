@@ -28,6 +28,9 @@ const map = document.querySelector('#ecosystem-map');
 if (map) {
   const lines = map.querySelector('.ecosystem-lines');
   const center = map.querySelector('.ecosystem-center');
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  defs.innerHTML = '<linearGradient id="ecosystem-energy-tail" x1="0%" x2="100%"><stop offset="0%" stop-color="#0e4082" stop-opacity="0"/><stop offset="100%" stop-color="#0e4082" stop-opacity="1"/></linearGradient>';
+  lines.append(defs);
   const slots = products.map(([name, description, features, href, side, row], index) => {
     const slot = document.createElement('div');
     slot.className = `ecosystem-slot ${side}`;
@@ -37,16 +40,13 @@ if (map) {
     slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><div class="ecosystem-copy"><p>${description}</p><span class="ecosystem-planned">Planned features</span><ul>${features.map(feature => `<li>${feature}</li>`).join('')}</ul></div><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
     map.append(slot);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     pulse.classList.add('energy-pulse');
-    pulse.setAttribute('rx', '5'); pulse.setAttribute('ry', '2.5');
+    pulse.innerHTML = '<path class="energy-tail" d="M -19 -1 L 0 -3 L 0 3 L -19 1 Z"/><circle cx="0" cy="0" r="3"/>';
     const motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
-    motion.setAttribute('dur', '5s'); motion.setAttribute('repeatCount', 'indefinite'); motion.setAttribute('rotate', 'auto');
-    motion.setAttribute('keyTimes', '0;0.86;1'); motion.setAttribute('keyPoints', '0;1;1'); motion.setAttribute('calcMode', 'linear');
-    const fade = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
-    fade.setAttribute('attributeName', 'opacity'); fade.setAttribute('dur', '5s'); fade.setAttribute('repeatCount', 'indefinite');
-    fade.setAttribute('values', '0;1;1;0;0'); fade.setAttribute('keyTimes', '0;0.03;0.82;0.86;1');
-    pulse.append(motion, fade);
+    motion.setAttribute('repeatCount', 'indefinite'); motion.setAttribute('rotate', 'auto');
+    motion.setAttribute('calcMode', 'linear');
+    pulse.append(motion);
     lines.append(line, pulse);
     return { slot, line, motion, card: slot.querySelector('.ecosystem-card'), trigger: slot.querySelector('button'), details: slot.querySelector('.ecosystem-details') };
   });
@@ -78,6 +78,12 @@ if (map) {
     slots.forEach(item => { item.slot.style.gridRow = mobile ? item.slot.dataset.mobileRow : item.slot.dataset.desktopRow; });
     const base = map.getBoundingClientRect(), hub = center.getBoundingClientRect();
     lines.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
+    const setPath = (item, path) => {
+      if (item.line.getAttribute('d') === path) return;
+      item.line.setAttribute('d', path);
+      item.motion.setAttribute('path', path);
+      item.motion.setAttribute('dur', `${Math.max(item.line.getTotalLength() / 100, 0.1)}s`);
+    };
     slots.forEach(item => {
       const rect = item.slot.getBoundingClientRect(), trigger = item.trigger.getBoundingClientRect();
       const hx = hub.left + hub.width / 2 - base.left, hy = hub.top + hub.height / 2 - base.top;
@@ -90,7 +96,7 @@ if (map) {
         const endY = (direction < 0 ? trigger.bottom : trigger.top) - base.top;
         const bend = (endY - startY) * 0.45;
         const path = `M ${startX} ${startY} C ${startX} ${startY + bend}, ${endX} ${endY - bend}, ${endX} ${endY}`;
-        item.line.setAttribute('d', path); item.motion.setAttribute('path', path);
+        setPath(item, path);
         return;
       }
       const startX = hx + side * hub.width / 2, startY = hy;
@@ -98,7 +104,7 @@ if (map) {
       const endY = trigger.top + trigger.height / 2 - base.top;
       const bend = (endX - startX) * 0.45;
       const path = `M ${startX} ${startY} C ${startX + bend} ${startY}, ${endX - bend} ${endY}, ${endX} ${endY}`;
-      item.line.setAttribute('d', path); item.motion.setAttribute('path', path);
+      setPath(item, path);
     });
   };
   new ResizeObserver(layout).observe(map);
