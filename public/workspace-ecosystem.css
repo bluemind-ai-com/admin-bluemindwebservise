@@ -14,22 +14,24 @@
 .ecosystem-slot { position: relative; z-index: 1; width: min(100%, 256px); height: 346px; }
 .ecosystem-slot.left { grid-column: 1; justify-self: end; margin-right: var(--offset); }
 .ecosystem-slot.right { grid-column: 3; justify-self: start; margin-left: var(--offset); }
-.ecosystem-card { position: absolute; inset: 0 0 auto; min-height: 74px; padding: 0 15px; border: 1px solid #d5e7f4; border-radius: 8px; background: #fff; box-shadow: 0 4px 16px #0e40820d; color: #0e4082; transform-origin: center top; transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+.ecosystem-card { position: absolute; inset: 0 0 auto; min-height: 74px; padding: 0 15px; border: 1px solid #d5e7f4; border-radius: 8px; background: #fff; box-shadow: 0 4px 16px #0e40820d; color: #0e4082; transform-origin: center top; transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease; }
 .ecosystem-card.active { z-index: 2; transform: scale(1.035); border-color: #80bce8; box-shadow: 0 8px 24px #0e40821a; }
 .ecosystem-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 12px 2px #4494d84d; opacity: 0; pointer-events: none; }
 .energy-running .ecosystem-card::after { animation: ecosystem-arrival 5s ease-out infinite; }
 @keyframes ecosystem-energy { 0% { stroke-dashoffset: 100; opacity: 0; } 3% { opacity: 1; } 82% { opacity: 1; } 86% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes ecosystem-arrival { 0%, 83%, 100% { opacity: 0; } 88% { opacity: 0.65; } 96% { opacity: 0; } }
 .ecosystem-trigger { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 72px; padding: 0; border: 0; background: transparent; color: #0e4082; font: inherit; font-size: 15px; font-weight: 650; text-align: left; cursor: pointer; }
-.ecosystem-trigger svg { flex: 0 0 23px; width: 23px; height: 23px; stroke: #4494d8; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.ecosystem-details { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 200ms ease, opacity 200ms ease, visibility 200ms; }
+.ecosystem-trigger svg { flex: 0 0 23px; width: 23px; height: 23px; stroke: #0e4082; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ecosystem-details { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 120ms ease, opacity 120ms ease, visibility 120ms; }
 .ecosystem-details > div { min-height: 0; overflow: hidden; }
+.ecosystem-copy { max-height: 190px; overflow-y: auto; overscroll-behavior: contain; }
 .ecosystem-card.active .ecosystem-details { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
-.ecosystem-details p { margin: 0 0 8px; color: #344f68; font-size: 13px; line-height: 1.35; }
-.ecosystem-planned { display: block; margin: 0 0 4px; color: #526a7c; font-size: 11px; font-weight: 650; }
-.ecosystem-details ul { margin: 0 0 10px; padding-left: 17px; color: #344f68; font-size: 13px; line-height: 1.5; }
+.ecosystem-details p { margin: 0 0 6px; color: #102b4c; font-size: 14px; line-height: 1.3; }
+.ecosystem-planned { display: block; margin: 0 0 3px; color: #173c60; font-size: 12px; font-weight: 650; }
+.ecosystem-details ul { margin: 0 0 6px; padding-left: 17px; color: #102b4c; font-size: 14px; line-height: 1.3; }
 .ecosystem-details a { display: inline-block; margin-bottom: 12px; color: #0e4082; font-size: 13px; font-weight: 650; }
-.ecosystem :is(.ecosystem-trigger, .ecosystem-details a):not(:disabled):hover { background-color: transparent !important; color: #4494d8 !important; }
+.ecosystem .ecosystem-trigger:not(:disabled):hover { background-color: transparent !important; color: #0e4082 !important; }
+.ecosystem .ecosystem-details a:not(:disabled):hover { background-color: transparent !important; color: #4494d8 !important; }
 .ecosystem :is(button, a):focus-visible { outline: 2px solid #0e4082; outline-offset: 3px; }
 @media (max-width: 900px) {
   .ecosystem { padding: 64px 16px 76px; }
@@ -44,6 +46,7 @@
   .ecosystem-card { padding: 0 10px; }
   .ecosystem-trigger { gap: 7px; font-size: 13px; }
   .ecosystem-trigger svg { flex-basis: 20px; width: 20px; height: 20px; }
-  .ecosystem-details p, .ecosystem-details ul, .ecosystem-details a { font-size: 12px; }
+  .ecosystem-details p, .ecosystem-details ul { font-size: 13px; }
+  .ecosystem-details a { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ecosystem-lines path, .ecosystem-card, .ecosystem-details { transition: none; } .energy-running .energy-pulse, .energy-running .ecosystem-card::after { animation: none; } }
