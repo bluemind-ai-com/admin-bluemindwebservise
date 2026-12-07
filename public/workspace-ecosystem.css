@@ -1,6 +1,7 @@
 .ecosystem { position: relative; z-index: 1; background: #fff; padding: 88px 24px 104px; }
 .ecosystem-inner { max-width: 1080px; margin: auto; }
-.ecosystem h2 { max-width: none; margin: 0 0 42px; text-align: center; color: #0e4082; font-size: 30px; }
+.ecosystem h2 { max-width: none; margin: 0; text-align: center; color: #102b4c; font-size: 48px; }
+.ecosystem-intro { max-width: 720px; margin: 16px auto 48px; text-align: center; color: #102b4c; font-size: 18px; line-height: 1.55; }
 .ecosystem-map { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 230px minmax(0, 1fr); grid-template-rows: repeat(5, 350px); column-gap: 22px; align-items: start; }
 .ecosystem-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ecosystem-lines path { fill: none; stroke: #b8d5ea; stroke-width: 1.25; transition: stroke 200ms ease, stroke-width 200ms ease; }
@@ -32,7 +33,8 @@
 .ecosystem :is(button, a):focus-visible { outline: 2px solid #0e4082; outline-offset: 3px; }
 @media (max-width: 900px) {
   .ecosystem { padding: 64px 16px 76px; }
-  .ecosystem h2 { font-size: 25px; margin-bottom: 30px; }
+  .ecosystem h2 { font-size: 32px; }
+  .ecosystem-intro { margin-bottom: 36px; font-size: 16px; }
   .ecosystem-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(2, 420px) 180px repeat(3, 420px); gap: 0 12px; }
   .ecosystem-center { grid-column: 1 / -1; grid-row: 3; width: 160px; height: 160px; font-size: 13px; }
   .ecosystem-center img { width: 48px; height: 48px; }
