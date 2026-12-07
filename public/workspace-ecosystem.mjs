@@ -37,11 +37,18 @@ if (map) {
     slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><div class="ecosystem-copy"><p>${description}</p><span class="ecosystem-planned">Planned features</span><ul>${features.map(feature => `<li>${feature}</li>`).join('')}</ul></div><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
     map.append(slot);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     pulse.classList.add('energy-pulse');
-    pulse.setAttribute('pathLength', '100');
+    pulse.setAttribute('r', '3');
+    const motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+    motion.setAttribute('dur', '5s'); motion.setAttribute('repeatCount', 'indefinite');
+    motion.setAttribute('keyTimes', '0;0.86;1'); motion.setAttribute('keyPoints', '0;1;1'); motion.setAttribute('calcMode', 'linear');
+    const fade = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    fade.setAttribute('attributeName', 'opacity'); fade.setAttribute('dur', '5s'); fade.setAttribute('repeatCount', 'indefinite');
+    fade.setAttribute('values', '0;1;1;0;0'); fade.setAttribute('keyTimes', '0;0.03;0.82;0.86;1');
+    pulse.append(motion, fade);
     lines.append(line, pulse);
-    return { slot, line, pulse, card: slot.querySelector('.ecosystem-card'), trigger: slot.querySelector('button'), details: slot.querySelector('.ecosystem-details') };
+    return { slot, line, motion, card: slot.querySelector('.ecosystem-card'), trigger: slot.querySelector('button'), details: slot.querySelector('.ecosystem-details') };
   });
   let active = null;
   let pointerType = '';
@@ -83,7 +90,7 @@ if (map) {
         const endY = (direction < 0 ? trigger.bottom : trigger.top) - base.top;
         const bend = (endY - startY) * 0.45;
         const path = `M ${startX} ${startY} C ${startX} ${startY + bend}, ${endX} ${endY - bend}, ${endX} ${endY}`;
-        item.line.setAttribute('d', path); item.pulse.setAttribute('d', path);
+        item.line.setAttribute('d', path); item.motion.setAttribute('path', path);
         return;
       }
       const startX = hx + side * hub.width / 2, startY = hy;
@@ -91,7 +98,7 @@ if (map) {
       const endY = trigger.top + trigger.height / 2 - base.top;
       const bend = (endX - startX) * 0.45;
       const path = `M ${startX} ${startY} C ${startX + bend} ${startY}, ${endX - bend} ${endY}, ${endX} ${endY}`;
-      item.line.setAttribute('d', path); item.pulse.setAttribute('d', path);
+      item.line.setAttribute('d', path); item.motion.setAttribute('path', path);
     });
   };
   new ResizeObserver(layout).observe(map);
