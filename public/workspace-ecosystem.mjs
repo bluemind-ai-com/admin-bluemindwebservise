@@ -34,7 +34,7 @@ if (map) {
     slot.style.setProperty('--offset', '0px');
     slot.dataset.desktopRow = String(row);
     slot.dataset.mobileRow = String(row <= 2 ? row : row + 1);
-    slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><div class="ecosystem-copy" tabindex="0" aria-label="BlueMind ${name} details"><p>${description}</p><span class="ecosystem-planned">Planned features</span><ul>${features.map(feature => `<li>${feature}</li>`).join('')}</ul></div><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
+    slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><div class="ecosystem-copy"><p>${description}</p><span class="ecosystem-planned">Planned features</span><ul>${features.map(feature => `<li>${feature}</li>`).join('')}</ul></div><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
     map.append(slot);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -61,7 +61,7 @@ if (map) {
     item.slot.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !item.slot.contains(document.activeElement)) activate(null); });
     item.trigger.addEventListener('pointerdown', event => { pointerType = event.pointerType; });
     item.trigger.addEventListener('click', event => activate(event.detail && pointerType === 'mouse' ? item : active === item ? null : item));
-    item.trigger.addEventListener('focus', () => { if (!suppressFocus && item.trigger.matches(':focus-visible')) activate(item); });
+    item.trigger.addEventListener('focus', () => { if (!suppressFocus && document.documentElement.dataset.inputModality !== 'pointer' && item.trigger.matches(':focus-visible')) activate(item); });
     item.slot.addEventListener('focusout', event => { if (!item.slot.contains(event.relatedTarget) && !item.slot.matches(':hover')) activate(null); });
   });
   document.addEventListener('pointerdown', event => { if (!map.contains(event.target)) activate(null); });
