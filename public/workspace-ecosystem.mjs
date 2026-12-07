@@ -90,8 +90,10 @@ if (map) {
       const side = item.slot.classList.contains('left') ? -1 : 1;
       if (mobile) {
         const direction = trigger.top < hub.top ? -1 : 1;
-        const startX = hx + side * hub.width * 0.2;
-        const startY = hy + direction * hub.height * Math.sqrt(0.25 - 0.04);
+        const row = Number(item.slot.dataset.mobileRow);
+        const spread = row === 1 || row === 6 ? 0.31 : row === 2 || row === 5 ? 0.22 : 0.12;
+        const startX = hx + side * hub.width * spread;
+        const startY = hy + direction * hub.height * Math.sqrt(0.25 - spread * spread);
         const endX = rect.left + rect.width / 2 - base.left;
         const endY = (direction < 0 ? trigger.bottom : trigger.top) - base.top;
         const bend = (endY - startY) * 0.45;
@@ -99,7 +101,9 @@ if (map) {
         setPath(item, path);
         return;
       }
-      const startX = hx + side * hub.width / 2, startY = hy;
+      const vertical = (Number(item.slot.dataset.desktopRow) - 3) * 0.18;
+      const startX = hx + side * hub.width * Math.sqrt(0.25 - vertical * vertical);
+      const startY = hy + hub.height * vertical;
       const endX = (side < 0 ? rect.right : rect.left) - base.left;
       const endY = trigger.top + trigger.height / 2 - base.top;
       const bend = (endX - startX) * 0.45;
