@@ -35,8 +35,11 @@ if (map) {
     slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><p>${description}</p><span class="ecosystem-planned">Planned features</span><ul>${features.map(feature => `<li>${feature}</li>`).join('')}</ul><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
     map.append(slot);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    lines.append(line);
-    return { slot, line, card: slot.querySelector('.ecosystem-card'), trigger: slot.querySelector('button'), details: slot.querySelector('.ecosystem-details') };
+    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pulse.classList.add('energy-pulse');
+    pulse.setAttribute('pathLength', '100');
+    lines.append(line, pulse);
+    return { slot, line, pulse, card: slot.querySelector('.ecosystem-card'), trigger: slot.querySelector('button'), details: slot.querySelector('.ecosystem-details') };
   });
   let active = null;
   let pointerType = '';
@@ -77,17 +80,20 @@ if (map) {
         const endX = rect.left + rect.width / 2 - base.left;
         const endY = (direction < 0 ? trigger.bottom : trigger.top) - base.top;
         const bend = (endY - startY) * 0.45;
-        item.line.setAttribute('d', `M ${startX} ${startY} C ${startX} ${startY + bend}, ${endX} ${endY - bend}, ${endX} ${endY}`);
+        const path = `M ${startX} ${startY} C ${startX} ${startY + bend}, ${endX} ${endY - bend}, ${endX} ${endY}`;
+        item.line.setAttribute('d', path); item.pulse.setAttribute('d', path);
         return;
       }
       const startX = hx + side * hub.width / 2, startY = hy;
       const endX = (side < 0 ? rect.right : rect.left) - base.left;
       const endY = trigger.top + trigger.height / 2 - base.top;
       const bend = (endX - startX) * 0.45;
-      item.line.setAttribute('d', `M ${startX} ${startY} C ${startX + bend} ${startY}, ${endX - bend} ${endY}, ${endX} ${endY}`);
+      const path = `M ${startX} ${startY} C ${startX + bend} ${startY}, ${endX - bend} ${endY}, ${endX} ${endY}`;
+      item.line.setAttribute('d', path); item.pulse.setAttribute('d', path);
     });
   };
   new ResizeObserver(layout).observe(map);
   window.addEventListener('resize', layout);
   layout();
+  map.classList.add('energy-running');
 }
