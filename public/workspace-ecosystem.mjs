@@ -14,9 +14,9 @@ const icons = {
 const products = [
   ['Connect', 'Bring your employees and business conversations together in one connected communication platform.', ['Private conversations', 'Team messaging', 'Group conversations', 'Voice and video meetings', 'File sharing'], '/explore/products/bluemind-connect', 'left', 1],
   ['AI', 'Your intelligent business assistant, designed to help you understand your business, develop ideas and make informed decisions.', ['Intelligent conversations', 'Business analysis', 'Content creation', 'Business planning', 'Decision support'], '/explore/products/about-bluemind-ai', 'right', 1],
-  ['Calendar', 'Organise your company’s schedules, meetings and daily activities in one shared calendar.', ['Meeting scheduling', 'Employee schedules', 'Business appointments', 'Event management', 'Reminders'], '/explore/products/bluemind-calendar', 'left', 2],
+  ['Meet', 'Connect with your team through intelligent meetings, video calls and real-time collaboration powered by BlueMind AI.', ['Video & voice calls', 'Team meetings', 'Screen sharing', 'AI meeting assistant', 'Live translation', 'Meeting summaries', 'Meeting scheduling'], '/explore/products/bluemind-meet', 'left', 2],
   ['Agent', 'A digital assistant designed to carry out business tasks on your behalf and help manage your daily operations.', ['Task execution', 'Automated workflows', 'Report preparation', 'Business reminders', 'Voice interaction'], '/explore/products/bluemind-agent', 'right', 2],
-  ['Meet', 'Connect with your team through intelligent meetings, video calls and real-time collaboration powered by BlueMind AI.', ['Video & voice calls', 'Team meetings', 'Screen sharing', 'AI meeting assistant', 'Live translation', 'Meeting summaries', 'Meeting scheduling'], '/explore/products/bluemind-meet', 'left', 3],
+  ['Calendar', 'Organise your company’s schedules, meetings and daily activities in one shared calendar.', ['Meeting scheduling', 'Employee schedules', 'Business appointments', 'Event management', 'Reminders'], '/explore/products/bluemind-calendar', 'left', 3],
   ['Pay', 'Manage your online payments, invoices and recurring subscriptions from one connected platform.', ['Online payments', 'Invoice management', 'Recurring subscriptions', 'Transaction history', 'Revenue tracking'], '/explore/products/about-bluemind-pay', 'right', 3],
   ['Drive', 'A central space to organise, store and share your company’s files and documents.', ['File storage', 'Document management', 'Folder organisation', 'Team file sharing', 'Access permissions'], '/explore/products/bluemind-drive', 'left', 4],
   ['Marketing', 'Plan your marketing activities, organise campaigns and develop your company’s digital presence.', ['Marketing plans', 'Campaign management', 'Social media planning', 'Advertising budgets', 'Marketing analytics'], '/explore/products/bluemind-marketing', 'right', 4],
@@ -37,11 +37,11 @@ if (map) {
     slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><div class="ecosystem-copy"><p>${description}</p><span class="ecosystem-planned">Planned features</span><ul>${features.map(feature => `<li>${feature}</li>`).join('')}</ul></div><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
     map.append(slot);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
     pulse.classList.add('energy-pulse');
-    pulse.setAttribute('r', '3');
+    pulse.setAttribute('rx', '5'); pulse.setAttribute('ry', '2.5');
     const motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
-    motion.setAttribute('dur', '5s'); motion.setAttribute('repeatCount', 'indefinite');
+    motion.setAttribute('dur', '5s'); motion.setAttribute('repeatCount', 'indefinite'); motion.setAttribute('rotate', 'auto');
     motion.setAttribute('keyTimes', '0;0.86;1'); motion.setAttribute('keyPoints', '0;1;1'); motion.setAttribute('calcMode', 'linear');
     const fade = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
     fade.setAttribute('attributeName', 'opacity'); fade.setAttribute('dur', '5s'); fade.setAttribute('repeatCount', 'indefinite');
