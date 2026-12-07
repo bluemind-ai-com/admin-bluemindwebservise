@@ -1,5 +1,4 @@
 const icons = {
-  workspace: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
   ai: '<path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3zM20 3v3M21.5 4.5h-3"/>',
   pay: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 14h2"/>',
   connect: '<path d="M16 10a2 2 0 0 1-2 2H7l-4 3V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2zM19 8h1a2 2 0 0 1 2 2v10l-4-3h-7a2 2 0 0 1-2-2"/>',
@@ -12,33 +11,30 @@ const icons = {
 };
 
 const products = [
-  ['Workspace', 'Organize your work, people and projects.', '/explore/products/about-workspace'],
-  ['AI', 'Explore intelligent assistance for your business.', '/explore/products/about-bluemind-ai'],
-  ['Pay', 'Explore payments, invoices and subscriptions.', '/explore/products/about-bluemind-pay'],
-  ['Connect', 'Bring conversations and collaboration together.', '/explore/products/bluemind-connect'],
-  ['Vault', 'A place for important business information.', '/explore/products/bluemind-vault'],
-  ['Marketing', 'Plan and organize your marketing activity.', '/explore/products/bluemind-marketing'],
-  ['Studio', 'A space for creative work and ideas.', '/explore/products/bluemind-studio'],
-  ['Agent', 'Explore assistance for everyday tasks.', '/explore/products/bluemind-agent'],
-  ['Drive', 'A place for your business files.', '/explore/products/bluemind-drive'],
-  ['Calendar', 'Keep plans and important dates together.', '/explore/products/bluemind-calendar'],
+  ['Connect', 'Bring conversations and collaboration together.', '/explore/products/bluemind-connect', 'left', 1],
+  ['AI', 'Explore intelligent assistance for your business.', '/explore/products/about-bluemind-ai', 'right', 1],
+  ['Calendar', 'Keep plans and important dates together.', '/explore/products/bluemind-calendar', 'left', 2],
+  ['Agent', 'Explore assistance for everyday tasks.', '/explore/products/bluemind-agent', 'right', 2],
+  ['Pay', 'Explore payments, invoices and subscriptions.', '/explore/products/about-bluemind-pay', 'right', 3],
+  ['Drive', 'A place for your business files.', '/explore/products/bluemind-drive', 'left', 4],
+  ['Marketing', 'Plan and organize your marketing activity.', '/explore/products/bluemind-marketing', 'right', 4],
+  ['Vault', 'A place for important business information.', '/explore/products/bluemind-vault', 'left', 5],
+  ['Studio', 'A space for creative work and ideas.', '/explore/products/bluemind-studio', 'right', 5],
 ];
 
 const map = document.querySelector('#ecosystem-map');
 if (map) {
   const lines = map.querySelector('.ecosystem-lines');
   const center = map.querySelector('.ecosystem-center');
-  const slots = products.map(([name, description, href], index) => {
+  const slots = products.map(([name, description, href, side, row], index) => {
     const slot = document.createElement('div');
-    const row = Math.floor(index / 2);
-    slot.className = `ecosystem-slot ${index % 2 ? 'right' : 'left'}`;
-    slot.style.setProperty('--offset', `${[48, 24, 0, 24, 48][row]}px`);
-    slot.style.gridRow = String(row + 1);
-    slot.dataset.desktopRow = String(row + 1);
-    slot.dataset.mobileRow = String(row < 2 ? row + 1 : row + 2);
+    slot.className = `ecosystem-slot ${side}`;
+    slot.style.setProperty('--offset', '0px');
+    slot.dataset.desktopRow = String(row);
+    slot.dataset.mobileRow = String(row <= 2 ? row : row + 1);
     slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><p>${description}</p><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
     map.append(slot);
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     lines.append(line);
     return { slot, line, card: slot.querySelector('.ecosystem-card'), trigger: slot.querySelector('button'), details: slot.querySelector('.ecosystem-details') };
   });
@@ -71,11 +67,24 @@ if (map) {
     const base = map.getBoundingClientRect(), hub = center.getBoundingClientRect();
     lines.setAttribute('viewBox', `0 0 ${base.width} ${base.height}`);
     slots.forEach(item => {
-      const rect = item.trigger.getBoundingClientRect();
-      item.line.setAttribute('x1', hub.left + hub.width / 2 - base.left);
-      item.line.setAttribute('y1', hub.top + hub.height / 2 - base.top);
-      item.line.setAttribute('x2', rect.left + rect.width / 2 - base.left);
-      item.line.setAttribute('y2', rect.top + rect.height / 2 - base.top);
+      const rect = item.slot.getBoundingClientRect(), trigger = item.trigger.getBoundingClientRect();
+      const hx = hub.left + hub.width / 2 - base.left, hy = hub.top + hub.height / 2 - base.top;
+      const side = item.slot.classList.contains('left') ? -1 : 1;
+      if (mobile) {
+        const direction = trigger.top < hub.top ? -1 : 1;
+        const startX = hx + side * hub.width * 0.2;
+        const startY = hy + direction * hub.height * Math.sqrt(0.25 - 0.04);
+        const endX = rect.left + rect.width / 2 - base.left;
+        const endY = (direction < 0 ? trigger.bottom : trigger.top) - base.top;
+        const bend = (endY - startY) * 0.45;
+        item.line.setAttribute('d', `M ${startX} ${startY} C ${startX} ${startY + bend}, ${endX} ${endY - bend}, ${endX} ${endY}`);
+        return;
+      }
+      const startX = hx + side * hub.width / 2, startY = hy;
+      const endX = (side < 0 ? rect.right : rect.left) - base.left;
+      const endY = trigger.top + trigger.height / 2 - base.top;
+      const bend = (endX - startX) * 0.45;
+      item.line.setAttribute('d', `M ${startX} ${startY} C ${startX + bend} ${startY}, ${endX - bend} ${endY}, ${endX} ${endY}`);
     });
   };
   new ResizeObserver(layout).observe(map);
