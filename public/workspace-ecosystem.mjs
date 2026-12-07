@@ -11,28 +11,28 @@ const icons = {
 };
 
 const products = [
-  ['Connect', 'Bring conversations and collaboration together.', '/explore/products/bluemind-connect', 'left', 1],
-  ['AI', 'Explore intelligent assistance for your business.', '/explore/products/about-bluemind-ai', 'right', 1],
-  ['Calendar', 'Keep plans and important dates together.', '/explore/products/bluemind-calendar', 'left', 2],
-  ['Agent', 'Explore assistance for everyday tasks.', '/explore/products/bluemind-agent', 'right', 2],
-  ['Pay', 'Explore payments, invoices and subscriptions.', '/explore/products/about-bluemind-pay', 'right', 3],
-  ['Drive', 'A place for your business files.', '/explore/products/bluemind-drive', 'left', 4],
-  ['Marketing', 'Plan and organize your marketing activity.', '/explore/products/bluemind-marketing', 'right', 4],
-  ['Vault', 'A place for important business information.', '/explore/products/bluemind-vault', 'left', 5],
-  ['Studio', 'A space for creative work and ideas.', '/explore/products/bluemind-studio', 'right', 5],
+  ['Connect', 'Bring your employees and business conversations together in one connected communication platform.', ['Private conversations', 'Team messaging', 'Group conversations', 'Voice and video meetings', 'File sharing'], '/explore/products/bluemind-connect', 'left', 1],
+  ['AI', 'Your intelligent business assistant, designed to help you understand your business, develop ideas and make informed decisions.', ['Intelligent conversations', 'Business analysis', 'Content creation', 'Business planning', 'Decision support'], '/explore/products/about-bluemind-ai', 'right', 1],
+  ['Calendar', 'Organise your company’s schedules, meetings and daily activities in one shared calendar.', ['Meeting scheduling', 'Employee schedules', 'Business appointments', 'Event management', 'Reminders'], '/explore/products/bluemind-calendar', 'left', 2],
+  ['Agent', 'A digital assistant designed to carry out business tasks on your behalf and help manage your daily operations.', ['Task execution', 'Automated workflows', 'Report preparation', 'Business reminders', 'Voice interaction'], '/explore/products/bluemind-agent', 'right', 2],
+  ['Pay', 'Manage your online payments, invoices and recurring subscriptions from one connected platform.', ['Online payments', 'Invoice management', 'Recurring subscriptions', 'Transaction history', 'Revenue tracking'], '/explore/products/about-bluemind-pay', 'right', 3],
+  ['Drive', 'A central space to organise, store and share your company’s files and documents.', ['File storage', 'Document management', 'Folder organisation', 'Team file sharing', 'Access permissions'], '/explore/products/bluemind-drive', 'left', 4],
+  ['Marketing', 'Plan your marketing activities, organise campaigns and develop your company’s digital presence.', ['Marketing plans', 'Campaign management', 'Social media planning', 'Advertising budgets', 'Marketing analytics'], '/explore/products/bluemind-marketing', 'right', 4],
+  ['Vault', 'A private digital vault designed to protect and organise your company’s sensitive information.', ['Password management', 'Account credentials', 'API keys', 'Confidential information', 'Controlled team access'], '/explore/products/bluemind-vault', 'left', 5],
+  ['Studio', 'Create and edit visual content for your business within a dedicated creative workspace.', ['Image design', 'Video editing', 'Advertising content', 'Creative templates', 'AI-powered content creation'], '/explore/products/bluemind-studio', 'right', 5],
 ];
 
 const map = document.querySelector('#ecosystem-map');
 if (map) {
   const lines = map.querySelector('.ecosystem-lines');
   const center = map.querySelector('.ecosystem-center');
-  const slots = products.map(([name, description, href, side, row], index) => {
+  const slots = products.map(([name, description, features, href, side, row], index) => {
     const slot = document.createElement('div');
     slot.className = `ecosystem-slot ${side}`;
     slot.style.setProperty('--offset', '0px');
     slot.dataset.desktopRow = String(row);
     slot.dataset.mobileRow = String(row <= 2 ? row : row + 1);
-    slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><p>${description}</p><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
+    slot.innerHTML = `<article class="ecosystem-card"><button class="ecosystem-trigger" type="button" aria-expanded="false" aria-controls="ecosystem-details-${index}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name.toLowerCase()]}</svg><span>BlueMind ${name}</span></button><div class="ecosystem-details" id="ecosystem-details-${index}" inert><div><p>${description}</p><span class="ecosystem-planned">Planned features</span><ul>${features.map(feature => `<li>${feature}</li>`).join('')}</ul><a href="${href}">Learn more <span aria-hidden="true">&#8599;</span></a></div></div></article>`;
     map.append(slot);
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     lines.append(line);
